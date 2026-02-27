@@ -1,0 +1,65 @@
+
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam nodesep 60
+skinparam ranksep 70
+
+skinparam rectangle {
+    BackgroundColor #E6F3FF
+    BorderColor #333
+}
+skinparam circle {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+}
+skinparam database {
+    BackgroundColor #D5E8D4
+    BorderColor #82B366
+}
+skinparam arrowColor #333
+
+package "Диаграмма 2-го уровня\n(Детализация процесса 3 - Финансовые операции)" #line.dotted {
+    circle "3.1 Оформить\nоплату" as P31
+    circle "3.2 Рассчитать\nштрафы" as P32
+    circle "3.3 Обработать\nвозврат" as P33
+
+    database "D3: База заказов" as DB3
+    database "D4: База транзакций" as DB4
+
+    note as N1
+      Вход от процесса 2:
+      - Данные заказа
+      - Сроки
+    end note
+    N1 --> P31
+    N1 --> P32
+
+    P31 --> [Платёжная система] : Сумма + карта
+    [Платёжная система] --> P31 : Подтверждение
+    P31 --> DB4 : Запись
+    P31 --> [Клиент] : Чек
+
+    P32 --> DB3 : Проверка сроков
+    DB3 --> P32 : Даты
+    P32 --> DB4 : Штраф
+    P32 --> [Клиент] : Уведомление
+
+    P33 --> DB4 : Запрос возврата
+    P33 --> [Клиент] : Возврат
+    P33 --> DB3 : Обновление
+
+    note as N2
+      Выход:
+      - Чек, штраф, возврат
+    end note
+    P31 --> N2
+    P32 --> N2
+    P33 --> N2
+}
+
+note bottom
+  Элементарные финансовые операции
+end note
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam nodesep 60
+skinparam ranksep 60
+
+
+skinparam rectangle {
+    BackgroundColor #E6F3FF
+    BorderColor #333
+}
+skinparam circle {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+}
+skinparam database {
+    BackgroundColor #D5E8D4
+    BorderColor #82B366
+}
+skinparam arrowColor #333
+
+
+package "Контекстная диаграмма" #line.dotted {
+    circle "АИС ПрокатСпорт" as System
+
+    [Клиент] --> System : Данные клиента\nЗапрос на прокат\nОплата
+    System --> [Клиент] : Подтверждение заказа\nЧек / Накладная\nШтраф
+
+    [Оператор] --> System : Команды управления\nЗапрос отчёта
+    System --> [Оператор] : Отчёт по загрузке\nУведомления
+
+    [Администратор] --> System : Настройки\nРезервное копирование
+    System --> [Администратор] : Логи ошибок\nОтчёты
+
+    [Платёжная система] --> System : Подтверждение оплаты
+    System --> [Платёжная система] : Запрос на оплату
+}
+
+note right of System
+  Главный процесс системы
+end note
+
+@enduml

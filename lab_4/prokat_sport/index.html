@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АИС ПрокатСпорт — Макет (локальная версия)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS будет здесь */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin: 0.5rem 0;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: #e0f2fe;
+            color: #1e3a8a;
+            border-right: 3px solid #3b82f6;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-success {
+            background: #10b981;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th, .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table th {
+            background: #f9fafb;
+            font-weight: 600;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            color: white;
+            z-index: 1001;
+            display: none;
+        }
+
+        .notification.success {
+            background: #10b981;
+        }
+
+        .notification.error {
+            background: #dc2626;
+        }
+
+        .notification.info {
+            background: #3b82f6;
+        }
+
+        .search-bar {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+        }
+
+        .filters {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filters select {
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: #1e3a8a;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat h4 {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+
+            .main-content {
+                order: 1;
+            }
+
+            .sidebar ul {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .sidebar li {
+                flex-shrink: 0;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>АИС ПрокатСпорт — Макет (локальная версия)</h1>
+    </div>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#" data-section="clients" class="active">Клиенты</a></li>
+                <li><a href="#" data-section="inventory">Инвентарь</a></li>
+                <li><a href="#" data-section="categories">Категории</a></li>
+                <li><a href="#" data-section="discounts">Скидки и акции</a></li>
+                <li><a href="#" data-section="rental">Прокат</a></li>
+                <li><a href="#" data-section="active-orders">Активные заказы</a></li>
+                <li><a href="#" data-section="order-history">История заказов</a></li>
+                <li><a href="#" data-section="payments">Платежи</a></li>
+                <li><a href="#" data-section="reports">Отчёты</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <!-- Клиенты -->
+            <section id="clients" class="section active">
+                <div class="card">
+                    <h3>Клиенты</h3>
+                    <div class="search-bar">
+                        <input type="text" id="client-search" placeholder="Поиск по ФИО или телефону">
+                        <button class="btn" onclick="searchClients()">Поиск</button>
+                    </div>
+                    <button class="btn" onclick="openClientModal()">Добавить клиента</button>
+                    <table class="table" id="clients-table">
+                        <thead>
+                            <tr>
+                                <th>ФИО</th>
+                                <th>Телефон</th>
+                                <th>Email</th>
+                                <th>Прокатов</th>
+                                <th>Потрачено</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Инвентарь -->
+            <section id="inventory" class="section">
+                <div class="card">
+                    <h3>Инвентарь</h3>
+                    <div class="filters">
+                        <select id="category-filter">
+                            <option value="">Все категории</option>
+                        </select>
+                        <select id="status-filter">
+                            <option value="">Все статусы</option>
+                            <option value="available">Доступен</option>
+                            <option value="rented">В прокате</option>
+                            <option value="repair">В ремонте</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="openCategoryModal()">Добавить категорию</button>
+                    <button class="btn" onclick="openItemModal()">Добавить единицу</button>
+                    <table class="table" id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Номер</th>
+                                <th>Название</th>
+                                <th>Бренд</th>
+                                <th>Размер</th>
+                                <th>Состояние</th>
+                                <th>Статус</th>
+                                <th>Цена/час</th>
+                                <th>Цена/день</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Категории -->
+            <section id="categories" class="section">
+                <div class="card">
+                    <h3>Категории</h3>
+                    <button class="btn" onclick="openCategoryModal()">Добавить категорию</button>
+                    <table class="table" id="categories-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Описание</th>
+                                <th>Количество товаров</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Скидки -->
+            <section id="discounts" class="section">
+                <div class="card">
+                    <h3>Скидки и акции</h3>
+                    <button class="btn" onclick="openDiscountModal()">Добавить скидку</button>
+                    <table class="table" id="discounts-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Код</th>
+                                <th>Тип</th>
+                                <th>Значение</th>
+                                <th>Активна</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="discounts-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Прокат -->
+            <section id="rental" class="section">
+                <div class="card">
+                    <h3>Оформление заказа</h3>
+                    <form id="rental-form">
+                        <div class="form-group">
+                            <label>Клиент</label>
+                            <select id="rental-client" required>
+                                <option value="">Выберите клиента</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Инвентарь</label>
+                            <select id="rental-items" multiple required>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Дата выдачи</label>
+                            <input type="datetime-local" id="issue-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Планируемая дата возврата</label>
+                            <input type="datetime-local" id="return-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Промокод</label>
+                            <input type="text" id="promo-code">
+                        </div>
+                        <div class="form-group">
+                            <p>Базовая стоимость: <span id="base-cost">0</span> руб.</p>
+                            <p>Скидка: <span id="discount-amount">0</span> руб.</p>
+                            <p>Итоговая стоимость: <span id="final-cost">0</span> руб.</p>
+                            <p>Депозит: <span id="deposit">0</span> руб.</p>
+                        </div>
+                        <button type="submit" class="btn btn-success">Оформить заказ</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Активные заказы -->
+            <section id="active-orders" class="section">
+                <div class="card">
+                    <h3>Активные заказы</h3>
+                    <table class="table" id="active-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Номер</th>
+                                <th>Клиент</th>
+                                <th>Дата выдачи</th>
+                                <th>Планируемый возврат</th>
+                                <th>Стоимость</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="active-orders-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- История заказов -->
+            <section id="order-history" class="section">
+                <div class="card">
+                    <h3>История заказов</h3>
+                    <div class="filters">
+                        <input type="date" id="history-start-date">
+                        <input type="date" id="history-end-date">
+                        <select id="history-status">
+                            <option value="">Все статусы</option>
+                            <option value="completed">Завершён</option>
+                            <option value="overdue">Просрочен</option>
+                            <option value="canceled">Отменён</option>
+                        </select>
+                        <button class="btn" onclick="filterHistory()">Фильтр</button>
+                    </div>
+                    <table class="table" id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Номер</th>
+                                <th>Клиент</th>
+                                <th>Дата выдачи</th>
+                                <th>Дата возврата</th>
+                                <th>Стоимость</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Платежи -->
+            <section id="payments" class="section">
+                <div class="card">
+                    <h3>Платежи</h3>
+                    <table class="table" id="payments-table">
+                        <thead>
+                            <tr>
+                                <th>Заказ</th>
+                                <th>Тип</th>
+                                <th>Сумма</th>
+                                <th>Метод</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payments-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Отчёты -->
+            <section id="reports" class="section">
+                <div class="card">
+                    <h3>Отчёты</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <h4>Загрузка инвентаря (%)</h4>
+                            <p id="load-percentage">0%</p>
+                        </div>
+                        <div class="stat">
+                            <h4>Выручка за 30 дней</h4>
+                            <p id="revenue-30">0 руб.</p>
+                        </div>
+                        <div class="stat">
+                            <h4>ТОП-5 позиций</h4>
+                            <p id="top-items">-</p>
+                        </div>
+                        <div class="stat">
+                            <h4>ТОП клиентов</h4>
+                            <p id="top-clients">-</p>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="generateReport()">Сгенерировать отчёт</button>
+                    <button class="btn" onclick="exportReport()">Экспорт отчёта</button>
+                </div>
+            </section>
+
+            <!-- Кнопки управления данными -->
+            <div class="card">
+                <h3>Управление данными</h3>
+                <button class="btn" onclick="exportData()">Экспорт базы (JSON)</button>
+                <input type="file" id="import-file" accept=".json" style="display: none;">
+                <button class="btn" onclick="document.getElementById('import-file').click()">Импорт базы (JSON)</button>
+                <button class="btn btn-danger" onclick="resetData()">Сбросить все данные</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="client-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="client-modal-title">Добавить клиента</h2>
+                <button class="close" onclick="closeModal('client-modal')">&times;</button>
+            </div>
+            <form id="client-form">
+                <div class="form-group">
+                    <label>Фамилия</label>
+                    <input type="text" id="client-last-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" id="client-first-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Отчество</label>
+                    <input type="text" id="client-middle-name">
+                </div>
+                <div class="form-group">
+                    <label>Серия паспорта</label>
+                    <input type="text" id="client-passport-series" required>
+                </div>
+                <div class="form-group">
+                    <label>Номер паспорта</label>
+                    <input type="text" id="client-passport-number" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="client-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="client-email">
+                </div>
+                <div class="form-group">
+                    <label>Адрес</label>
+                    <textarea id="client-address"></textarea>
+                </div>
+                <button type="submit" class="btn">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="category-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Добавить категорию</h2>
+                <button class="close" onclick="closeModal('category-modal')">&times;</button>
+            </div>
+            <form id="category-form">
+                <div class="form-group">
+                    <label>Название</label>
+                    <input type="text" id="category-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="category-description"></textarea>
+                </div>
+                <button type="submit" class="btn">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="item-modal-title">Добавить единицу инвентаря</h2>
+                <button class="close" onclick="closeModal('item-modal')">&times;</button>
+            </div>
+            <form id="item-form">
+                <div class="form-group">
+                    <label>Инвентарный номер</label>
+                    <input type="text" id="item-number" required>
+                </div>
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="item-category" required>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Название</label>
+                    <input type="text" id="item-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Бренд</label>
+                    <input type="text" id="item-brand" required>
+                </div>
+                <div class="form-group">
+                    <label>Модель</label>
+                    <input type="text" id="item-model">
+                </div>
+                <div class="form-group">
+                    <label>Размер</label>
+                    <input type="text" id="item-size">
+                </div>
+                <div class="form-group">
+                    <label>Цена за час</label>
+                    <input type="number" step="0.01" id="item-price-hour" required>
+                </div>
+                <div class="form-group">
+                    <label>Цена за день</label>
+                    <input type="number" step="0.01" id="item-price-day" required>
+                </div>
+                <div class="form-group">
+                    <label>Состояние</label>
+                    <select id="item-condition" required>
+                        <option value="excellent">Отличное</option>
+                        <option value="good">Хорошее</option>
+                        <option value="satisfactory">Удовлетворительное</option>
+                        <option value="poor">Плохое</option>
+                        <option value="damaged">Повреждено</option>
+                        <option value="broken">Сломано</option>
+                        <option value="lost">Утеряно</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="discount-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="discount-modal-title">Добавить скидку</h2>
+                <button class="close" onclick="closeModal('discount-modal')">&times;</button>
+            </div>
+            <form id="discount-form">
+                <div class="form-group">
+                    <label>Название</label>
+                    <input type="text" id="discount-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Код (промокод)</label>
+                    <input type="text" id="discount-code">
+                </div>
+                <div class="form-group">
+                    <label>Тип</label>
+                    <select id="discount-type" required>
+                        <option value="percentage">Процент</option>
+                        <option value="fixed_amount">Фиксированная сумма</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Значение</label>
+                    <input type="number" step="0.01" id="discount-value" required>
+                </div>
+                <div class="form-group">
+                    <label>Дата начала</label>
+                    <input type="date" id="discount-start-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Дата окончания</label>
+                    <input type="date" id="discount-end-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Мин. дней проката</label>
+                    <input type="number" id="discount-min-days">
+                </div>
+                <div class="form-group">
+                    <label>Применяется ко всем категориям</label>
+                    <input type="checkbox" id="discount-all-categories" checked>
+                </div>
+                <div class="form-group">
+                    <label>Категории (если не ко всем)</label>
+                    <select id="discount-categories" multiple disabled>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="return-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Возврат инвентаря</h2>
+                <button class="close" onclick="closeModal('return-modal')">&times;</button>
+            </div>
+            <form id="return-form">
+                <div class="form-group">
+                    <label>Фактическая дата возврата</label>
+                    <input type="datetime-local" id="actual-return-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Состояние при возврате</label>
+                    <select id="return-condition" required>
+                        <option value="">Выберите состояние</option>
+                        <option value="excellent">Отличное (0% стоимости)</option>
+                        <option value="good">Хорошее (10% стоимости)</option>
+                        <option value="satisfactory">Удовлетворительное (25% стоимости)</option>
+                        <option value="poor">Плохое (50% стоимости)</option>
+                        <option value="damaged">Повреждено (75% стоимости)</option>
+                        <option value="broken">Сломано (100% стоимости)</option>
+                        <option value="lost">Утеряно (100% стоимости)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <p>Стоимость оборудования: <span id="equipment-cost">0</span> руб.</p>
+                    <p>Штраф за просрочку: <span id="overdue-fine">0</span> руб.</p>
+                    <p>Штраф за состояние: <span id="condition-fine">0</span> руб.</p>
+                    <p><strong>Итого штраф: <span id="total-fine">0</span> руб.</strong></p>
+                    <p><strong>Итоговая стоимость: <span id="final-return-cost">0</span> руб.</strong></p>
+                </div>
+                <button type="submit" class="btn">Вернуть</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="delete-category-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Удаление категории</h2>
+                <button class="close" onclick="closeModal('delete-category-modal')">&times;</button>
+            </div>
+            <p>В категории "<span id="delete-category-name"></span>" есть <span id="delete-category-count"></span> товаров.</p>
+            <p>Выберите действие:</p>
+            <div class="form-group">
+                <label>
+                    <input type="radio" name="delete-action" value="delete" checked>
+                    Удалить все товары в категории
+                </label>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="radio" name="delete-action" value="reassign">
+                    Назначить новую категорию товарам
+                </label>
+                <select id="new-category-select" disabled>
+                </select>
+            </div>
+            <button type="button" class="btn btn-danger" onclick="confirmDeleteCategory()">Удалить категорию</button>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // JavaScript будет здесь
+        // Данные
+        let clients = [];
+        let categories = [];
+        let inventory = [];
+        let discounts = [];
+        let discountCategories = [];
+        let orders = [];
+        let orderItems = [];
+        let payments = [];
+        let fines = [];
+
+        // Константы
+        const STORAGE_KEYS = {
+            clients: 'prokat_clients',
+            categories: 'prokat_categories',
+            inventory: 'prokat_inventory',
+            discounts: 'prokat_discounts',
+            discountCategories: 'prokat_discount_categories',
+            orders: 'prokat_orders',
+            orderItems: 'prokat_order_items',
+            payments: 'prokat_payments',
+            fines: 'prokat_fines',
+            initialized: 'prokat_initialized'
+        };
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            if (!localStorage.getItem(STORAGE_KEYS.initialized)) {
+                initializeData();
+            }
+            setupNavigation();
+            renderAll();
+        });
+
+        // Навигация
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.sidebar a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                });
+            });
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.sidebar a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+        }
+
+        // Загрузка и сохранение данных
+        function loadData() {
+            clients = JSON.parse(localStorage.getItem(STORAGE_KEYS.clients) || '[]');
+            categories = JSON.parse(localStorage.getItem(STORAGE_KEYS.categories) || '[]');
+            inventory = JSON.parse(localStorage.getItem(STORAGE_KEYS.inventory) || '[]');
+            discounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.discounts) || '[]');
+            discountCategories = JSON.parse(localStorage.getItem(STORAGE_KEYS.discountCategories) || '[]');
+            orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || '[]');
+            orderItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.orderItems) || '[]');
+            payments = JSON.parse(localStorage.getItem(STORAGE_KEYS.payments) || '[]');
+            fines = JSON.parse(localStorage.getItem(STORAGE_KEYS.fines) || '[]');
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEYS.clients, JSON.stringify(clients));
+            localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(categories));
+            localStorage.setItem(STORAGE_KEYS.inventory, JSON.stringify(inventory));
+            localStorage.setItem(STORAGE_KEYS.discounts, JSON.stringify(discounts));
+            localStorage.setItem(STORAGE_KEYS.discountCategories, JSON.stringify(discountCategories));
+            localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+            localStorage.setItem(STORAGE_KEYS.orderItems, JSON.stringify(orderItems));
+            localStorage.setItem(STORAGE_KEYS.payments, JSON.stringify(payments));
+            localStorage.setItem(STORAGE_KEYS.fines, JSON.stringify(fines));
+        }
+
+        // Генерация ID
+        function generateId() {
+            return Date.now().toString() + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Нормализация номера телефона
+        function normalizePhone(phone) {
+            if (!phone) return '';
+
+            // Убираем все нецифровые символы
+            const digits = phone.replace(/\D/g, '');
+
+            // Если начинается с 8, заменяем на +7
+            if (digits.startsWith('8') && digits.length === 11) {
+                return '+7' + digits.substring(1);
+            }
+
+            // Если начинается с 7, добавляем +
+            if (digits.startsWith('7') && digits.length === 11) {
+                return '+' + digits;
+            }
+
+            // Если уже в правильном формате
+            if (digits.startsWith('7') && digits.length === 10) {
+                return '+7' + digits;
+            }
+
+            // Возвращаем как есть, если не можем нормализовать
+            return phone;
+        }
+
+        // Инициализация начальных данных
+        function initializeData() {
+            // Клиенты
+            clients = [
+                {
+                    id: generateId(),
+                    created_at: new Date().toISOString(),
+                    updated_at: new Date().toISOString(),
+                    is_deleted: false,
+                    last_name: 'Иванов',
+                    first_name: 'Иван',
+                    middle_name: 'Иванович',
+                    passport_series: '1234',
+                    passport_number: '567890',
+                    phone: '+79001234567',
+                    email: 'ivanov@example.com',
+                    address: 'г. Казань, ул. Ленина, д. 1',
+                    total_rentals_count: 2,
+                    total_spent: 1500
+                },
+                {
+                    id: generateId(),
+                    created_at: new Date().toISOString(),
+                    updated_at: new Date().toISOString(),
+                    is_deleted: false,
+                    last_name: 'Петров',
+                    first_name: 'Пётр',
+                    middle_name: 'Петрович',
+                    passport_series: '5678',
+                    passport_number: '123456',
+                    phone: '+79009876543',
+                    email: 'petrov@example.com',
+                    address: 'г. Казань, ул. Пушкина, д. 10',
+                    total_rentals_count: 1,
+                    total_spent: 800
+                }
+            ];
+
+            // Категории
+            categories = [
+                { id: generateId(), name: 'Лыжи', description: 'Горные и беговые лыжи' },
+                { id: generateId(), name: 'Сноуборды', description: 'Сноуборды различных размеров' },
+                { id: generateId(), name: 'Велосипеды', description: 'Горные и городские велосипеды' },
+                { id: generateId(), name: 'Ролики', description: 'Роликовые коньки' }
+            ];
+
+            // Инвентарь
+            inventory = [
+                {
+                    id: generateId(),
+                    inventory_number: 'LY001',
+                    category_id: categories[0].id,
+                    name: 'Горные лыжи Atomic',
+                    brand: 'Atomic',
+                    model: 'Redster',
+                    size: '170',
+                    purchase_year: 2023,
+                    purchase_price: 50000,
+                    rental_price_per_hour: 200,
+                    rental_price_per_day: 1500,
+                    status: 'available',
+                    condition: 'excellent',
+                    photo_url: ''
+                },
+                {
+                    id: generateId(),
+                    inventory_number: 'SB001',
+                    category_id: categories[1].id,
+                    name: 'Сноуборд Burton',
+                    brand: 'Burton',
+                    model: 'Custom',
+                    size: '155',
+                    purchase_year: 2023,
+                    purchase_price: 40000,
+                    rental_price_per_hour: 180,
+                    rental_price_per_day: 1300,
+                    status: 'available',
+                    condition: 'excellent',
+                    photo_url: ''
+                },
+                {
+                    id: generateId(),
+                    inventory_number: 'BK001',
+                    category_id: categories[2].id,
+                    name: 'Велосипед горный',
+                    brand: 'Giant',
+                    model: 'Talon',
+                    size: 'L',
+                    purchase_year: 2023,
+                    purchase_price: 30000,
+                    rental_price_per_hour: 100,
+                    rental_price_per_day: 800,
+                    status: 'available',
+                    condition: 'good',
+                    photo_url: ''
+                },
+                {
+                    id: generateId(),
+                    inventory_number: 'RK001',
+                    category_id: categories[3].id,
+                    name: 'Ролики',
+                    brand: 'Rollerblade',
+                    model: 'Macroblade',
+                    size: '42',
+                    purchase_year: 2023,
+                    purchase_price: 15000,
+                    rental_price_per_hour: 80,
+                    rental_price_per_day: 600,
+                    status: 'available',
+                    condition: 'excellent',
+                    photo_url: ''
+                }
+            ];
+
+            // Скидки
+            discounts = [
+                {
+                    id: generateId(),
+                    code: 'WELCOME10',
+                    name: 'Скидка новым клиентам',
+                    type: 'percentage',
+                    value: 10,
+                    start_date: '2025-01-01',
+                    end_date: '2025-12-31',
+                    min_rental_days: null,
+                    is_active: true,
+                    applicable_to_all: true,
+                    applicable_categories: []
+                }
+            ];
+
+            localStorage.setItem(STORAGE_KEYS.initialized, 'true');
+            saveData();
+        }
+
+        // Рендеринг всех секций
+        function renderAll() {
+            renderClients();
+            renderCategories();
+            renderInventory();
+            renderDiscounts();
+            renderActiveOrders();
+            renderOrderHistory();
+            renderPayments();
+            renderReports();
+            updateSelects();
+        }
+
+        // Клиенты
+        function renderClients() {
+            const tbody = document.getElementById('clients-tbody');
+            tbody.innerHTML = '';
+            clients.filter(c => !c.is_deleted).forEach(client => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${client.last_name} ${client.first_name} ${client.middle_name || ''}</td>
+                    <td>${client.phone}</td>
+                    <td>${client.email || ''}</td>
+                    <td>${client.total_rentals_count}</td>
+                    <td>${client.total_spent} руб.</td>
+                    <td>
+                        <button class="btn" onclick="editClient('${client.id}')">Ред.</button>
+                        <button class="btn btn-danger" onclick="deleteClient('${client.id}')">Удал.</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function searchClients() {
+            const query = document.getElementById('client-search').value.toLowerCase();
+            const normalizedQuery = normalizePhone(query);
+            const tbody = document.getElementById('clients-tbody');
+            tbody.innerHTML = '';
+            clients.filter(c => !c.is_deleted && (
+                c.last_name.toLowerCase().includes(query) ||
+                c.first_name.toLowerCase().includes(query) ||
+                c.phone.includes(query) ||
+                normalizePhone(c.phone).includes(normalizedQuery)
+            )).forEach(client => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${client.last_name} ${client.first_name} ${client.middle_name || ''}</td>
+                    <td>${client.phone}</td>
+                    <td>${client.email || ''}</td>
+                    <td>${client.total_rentals_count}</td>
+                    <td>${client.total_spent} руб.</td>
+                    <td>
+                        <button class="btn" onclick="editClient('${client.id}')">Ред.</button>
+                        <button class="btn btn-danger" onclick="deleteClient('${client.id}')">Удал.</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function openClientModal(clientId = null) {
+            const modal = document.getElementById('client-modal');
+            const form = document.getElementById('client-form');
+            const title = document.getElementById('client-modal-title');
+            
+            if (clientId) {
+                const client = clients.find(c => c.id === clientId);
+                if (client) {
+                    document.getElementById('client-last-name').value = client.last_name;
+                    document.getElementById('client-first-name').value = client.first_name;
+                    document.getElementById('client-middle-name').value = client.middle_name || '';
+                    document.getElementById('client-passport-series').value = client.passport_series;
+                    document.getElementById('client-passport-number').value = client.passport_number;
+                    document.getElementById('client-phone').value = client.phone;
+                    document.getElementById('client-email').value = client.email || '';
+                    document.getElementById('client-address').value = client.address || '';
+                    title.textContent = 'Редактировать клиента';
+                    form.setAttribute('data-client-id', clientId);
+                }
+            } else {
+                form.reset();
+                title.textContent = 'Добавить клиента';
+                form.removeAttribute('data-client-id');
+            }
+            
+            modal.classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        document.getElementById('client-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Валидация
+            const phone = document.getElementById('client-phone').value.trim();
+            const email = document.getElementById('client-email').value.trim();
+
+            // Проверка телефона - должен содержать хотя бы 10 цифр
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phoneDigits.length < 10) {
+                showNotification('Номер телефона должен содержать минимум 10 цифр', 'error');
+                return;
+            }
+
+            // Проверка email если указан
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showNotification('Неверный формат email', 'error');
+                return;
+            }
+
+            const clientId = this.getAttribute('data-client-id');
+            const clientData = {
+                last_name: document.getElementById('client-last-name').value.trim(),
+                first_name: document.getElementById('client-first-name').value.trim(),
+                middle_name: document.getElementById('client-middle-name').value.trim(),
+                passport_series: document.getElementById('client-passport-series').value.trim(),
+                passport_number: document.getElementById('client-passport-number').value.trim(),
+                phone: normalizePhone(phone),
+                email: email,
+                address: document.getElementById('client-address').value.trim(),
+                total_rentals_count: 0,
+                total_spent: 0,
+                is_deleted: false,
+                updated_at: new Date().toISOString()
+            };
+
+            if (clientId) {
+                const index = clients.findIndex(c => c.id === clientId);
+                if (index !== -1) {
+                    clients[index] = { ...clients[index], ...clientData };
+                }
+            } else {
+                clientData.id = generateId();
+                clientData.created_at = new Date().toISOString();
+                clients.push(clientData);
+            }
+
+            saveData();
+            renderClients();
+            updateSelects();
+            closeModal('client-modal');
+            showNotification('Клиент сохранён', 'success');
+        });
+
+        function editClient(clientId) {
+            openClientModal(clientId);
+        }
+
+        function deleteClient(clientId) {
+            if (confirm('Вы уверены, что хотите удалить клиента?')) {
+                const client = clients.find(c => c.id === clientId);
+                if (client) {
+                    client.is_deleted = true;
+                    client.updated_at = new Date().toISOString();
+                    saveData();
+                    renderClients();
+                    showNotification('Клиент удалён', 'success');
+                }
+            }
+        }
+
+        // Инвентарь
+        function renderInventory() {
+            const tbody = document.getElementById('inventory-tbody');
+            tbody.innerHTML = '';
+            
+            const categoryFilter = document.getElementById('category-filter').value;
+            const statusFilter = document.getElementById('status-filter').value;
+            
+            inventory.filter(item => {
+                const categoryMatch = !categoryFilter || item.category_id === categoryFilter;
+                const statusMatch = !statusFilter || item.status === statusFilter;
+                return categoryMatch && statusMatch;
+            }).forEach(item => {
+                const category = categories.find(c => c.id === item.category_id);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.inventory_number}</td>
+                    <td>${item.name}</td>
+                    <td>${item.brand}</td>
+                    <td>${item.size}</td>
+                    <td>${getConditionText(item.condition)}</td>
+                    <td>${getStatusText(item.status)}</td>
+                    <td>${item.rental_price_per_hour} руб.</td>
+                    <td>${item.rental_price_per_day} руб.</td>
+                    <td>
+                        <button class="btn" onclick="editItem('${item.id}')">Ред.</button>
+                        <button class="btn btn-danger" onclick="deleteItem('${item.id}')">Удал.</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getStatusText(status) {
+            const statuses = {
+                'available': 'Доступен',
+                'rented': 'В прокате',
+                'repair': 'В ремонте',
+                'written_off': 'Списан'
+            };
+            return statuses[status] || status;
+        }
+
+        function getConditionText(condition) {
+            const conditions = {
+                'excellent': 'Отличное',
+                'good': 'Хорошее',
+                'satisfactory': 'Удовлетворительное',
+                'poor': 'Плохое',
+                'damaged': 'Повреждено',
+                'broken': 'Сломано',
+                'lost': 'Утеряно'
+            };
+            return conditions[condition] || condition;
+        }
+
+        document.getElementById('category-filter').addEventListener('change', renderInventory);
+        document.getElementById('status-filter').addEventListener('change', renderInventory);
+
+        function openCategoryModal(categoryId = null) {
+            const modal = document.getElementById('category-modal');
+            const form = document.getElementById('category-form');
+            const title = document.getElementById('category-modal').querySelector('h2');
+
+            if (categoryId) {
+                const category = categories.find(c => c.id === categoryId);
+                if (category) {
+                    document.getElementById('category-name').value = category.name;
+                    document.getElementById('category-description').value = category.description || '';
+                    title.textContent = 'Редактировать категорию';
+                    form.setAttribute('data-category-id', categoryId);
+                }
+            } else {
+                form.reset();
+                title.textContent = 'Добавить категорию';
+                form.removeAttribute('data-category-id');
+            }
+
+            modal.classList.add('show');
+        }
+
+        document.getElementById('category-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const categoryId = this.getAttribute('data-category-id');
+            const categoryData = {
+                name: document.getElementById('category-name').value,
+                description: document.getElementById('category-description').value
+            };
+
+            if (categoryId) {
+                const index = categories.findIndex(c => c.id === categoryId);
+                if (index !== -1) {
+                    categories[index] = { ...categories[index], ...categoryData };
+                }
+            } else {
+                categoryData.id = generateId();
+                categories.push(categoryData);
+            }
+
+            saveData();
+            renderCategories();
+            updateSelects();
+            renderInventory();
+            closeModal('category-modal');
+            showNotification('Категория сохранена', 'success');
+        });
+
+        // Категории
+        function renderCategories() {
+            const tbody = document.getElementById('categories-tbody');
+            tbody.innerHTML = '';
+            categories.forEach(category => {
+                const itemCount = inventory.filter(item => item.category_id === category.id).length;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${category.name}</td>
+                    <td>${category.description || ''}</td>
+                    <td>${itemCount}</td>
+                    <td>
+                        <button class="btn" onclick="editCategory('${category.id}')">Ред.</button>
+                        <button class="btn btn-danger" onclick="deleteCategory('${category.id}')">Удал.</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function editCategory(categoryId) {
+            openCategoryModal(categoryId);
+        }
+
+        function deleteCategory(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            if (!category) return;
+
+            const itemCount = inventory.filter(item => item.category_id === categoryId).length;
+            if (itemCount > 0) {
+                // Show delete modal with options
+                document.getElementById('delete-category-name').textContent = category.name;
+                document.getElementById('delete-category-count').textContent = itemCount;
+
+                // Populate new category select
+                const select = document.getElementById('new-category-select');
+                select.innerHTML = '<option value="">Выберите категорию</option>';
+                categories.filter(c => c.id !== categoryId).forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.id;
+                    option.textContent = cat.name;
+                    select.appendChild(option);
+                });
+
+                // Handle radio button changes
+                document.querySelectorAll('input[name="delete-action"]').forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        const select = document.getElementById('new-category-select');
+                        select.disabled = this.value !== 'reassign';
+                    });
+                });
+
+                document.getElementById('delete-category-modal').setAttribute('data-category-id', categoryId);
+                document.getElementById('delete-category-modal').classList.add('show');
+            } else {
+                // Direct delete
+                if (confirm(`Вы уверены, что хотите удалить категорию "${category.name}"?`)) {
+                    const index = categories.findIndex(c => c.id === categoryId);
+                    if (index !== -1) {
+                        categories.splice(index, 1);
+                        saveData();
+                        renderCategories();
+                        updateSelects();
+                        renderInventory();
+                        showNotification('Категория удалена', 'success');
+                    }
+                }
+            }
+        }
+
+        function confirmDeleteCategory() {
+            const categoryId = document.getElementById('delete-category-modal').getAttribute('data-category-id');
+            const action = document.querySelector('input[name="delete-action"]:checked').value;
+
+            if (action === 'delete') {
+                // Delete all items in category
+                inventory = inventory.filter(item => item.category_id !== categoryId);
+            } else if (action === 'reassign') {
+                // Reassign items to new category
+                const newCategoryId = document.getElementById('new-category-select').value;
+                if (!newCategoryId) {
+                    showNotification('Выберите новую категорию', 'error');
+                    return;
+                }
+                inventory.forEach(item => {
+                    if (item.category_id === categoryId) {
+                        item.category_id = newCategoryId;
+                    }
+                });
+            }
+
+            // Remove category
+            const index = categories.findIndex(c => c.id === categoryId);
+            if (index !== -1) {
+                categories.splice(index, 1);
+            }
+
+            saveData();
+            renderAll();
+            closeModal('delete-category-modal');
+            showNotification('Категория удалена', 'success');
+        }
+
+        function openItemModal(itemId = null) {
+            const modal = document.getElementById('item-modal');
+            const form = document.getElementById('item-form');
+            const title = document.getElementById('item-modal-title');
+            
+            if (itemId) {
+                const item = inventory.find(i => i.id === itemId);
+                if (item) {
+                    document.getElementById('item-number').value = item.inventory_number;
+                    document.getElementById('item-category').value = item.category_id;
+                    document.getElementById('item-name').value = item.name;
+                    document.getElementById('item-brand').value = item.brand;
+                    document.getElementById('item-model').value = item.model || '';
+                    document.getElementById('item-size').value = item.size || '';
+                    document.getElementById('item-price-hour').value = item.rental_price_per_hour;
+                    document.getElementById('item-price-day').value = item.rental_price_per_day;
+                    document.getElementById('item-condition').value = item.condition || '';
+                    title.textContent = 'Редактировать единицу инвентаря';
+                    form.setAttribute('data-item-id', itemId);
+                }
+            } else {
+                form.reset();
+                title.textContent = 'Добавить единицу инвентаря';
+                form.removeAttribute('data-item-id');
+            }
+            
+            modal.classList.add('show');
+        }
+
+        document.getElementById('item-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const itemId = this.getAttribute('data-item-id');
+            const itemData = {
+                inventory_number: document.getElementById('item-number').value,
+                category_id: document.getElementById('item-category').value,
+                name: document.getElementById('item-name').value,
+                brand: document.getElementById('item-brand').value,
+                model: document.getElementById('item-model').value,
+                size: document.getElementById('item-size').value,
+                rental_price_per_hour: parseFloat(document.getElementById('item-price-hour').value),
+                rental_price_per_day: parseFloat(document.getElementById('item-price-day').value),
+                condition: document.getElementById('item-condition').value,
+                status: 'available',
+                purchase_year: new Date().getFullYear(),
+                purchase_price: 0,
+                photo_url: ''
+            };
+
+            if (itemId) {
+                const index = inventory.findIndex(i => i.id === itemId);
+                if (index !== -1) {
+                    inventory[index] = { ...inventory[index], ...itemData };
+                }
+            } else {
+                itemData.id = generateId();
+                inventory.push(itemData);
+            }
+
+            saveData();
+            renderInventory();
+            updateSelects();
+            closeModal('item-modal');
+            showNotification('Единица инвентаря сохранена', 'success');
+        });
+
+        function editItem(itemId) {
+            openItemModal(itemId);
+        }
+
+        function deleteItem(itemId) {
+            if (confirm('Вы уверены, что хотите удалить единицу инвентаря?')) {
+                const index = inventory.findIndex(i => i.id === itemId);
+                if (index !== -1) {
+                    inventory.splice(index, 1);
+                    saveData();
+                    renderInventory();
+                    showNotification('Единица инвентаря удалена', 'success');
+                }
+            }
+        }
+
+        // Скидки
+        function renderDiscounts() {
+            const tbody = document.getElementById('discounts-tbody');
+            tbody.innerHTML = '';
+            discounts.forEach(discount => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${discount.name}</td>
+                    <td>${discount.code || ''}</td>
+                    <td>${discount.type === 'percentage' ? 'Процент' : 'Фиксированная сумма'}</td>
+                    <td>${discount.value}${discount.type === 'percentage' ? '%' : ' руб.'}</td>
+                    <td>${discount.is_active ? 'Да' : 'Нет'}</td>
+                    <td>
+                        <button class="btn" onclick="toggleDiscount('${discount.id}')">${discount.is_active ? 'Откл.' : 'Вкл.'}</button>
+                        <button class="btn" onclick="editDiscount('${discount.id}')">Ред.</button>
+                        <button class="btn btn-danger" onclick="deleteDiscount('${discount.id}')">Удал.</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function openDiscountModal(discountId = null) {
+            const modal = document.getElementById('discount-modal');
+            const form = document.getElementById('discount-form');
+            const title = document.getElementById('discount-modal-title');
+
+            if (discountId) {
+                const discount = discounts.find(d => d.id === discountId);
+                if (discount) {
+                    document.getElementById('discount-name').value = discount.name;
+                    document.getElementById('discount-code').value = discount.code || '';
+                    document.getElementById('discount-type').value = discount.type;
+                    document.getElementById('discount-value').value = discount.value;
+                    document.getElementById('discount-start-date').value = discount.start_date;
+                    document.getElementById('discount-end-date').value = discount.end_date;
+                    document.getElementById('discount-min-days').value = discount.min_rental_days || '';
+                    document.getElementById('discount-all-categories').checked = discount.applicable_to_all;
+                    title.textContent = 'Редактировать скидку';
+                    form.setAttribute('data-discount-id', discountId);
+                }
+            } else {
+                form.reset();
+                title.textContent = 'Добавить скидку';
+                form.removeAttribute('data-discount-id');
+            }
+
+            // Populate categories select
+            const select = document.getElementById('discount-categories');
+            select.innerHTML = '';
+            categories.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat.id;
+                opt.textContent = cat.name;
+                select.appendChild(opt);
+            });
+
+            // Set selected categories if editing and not all
+            if (discountId) {
+                const discount = discounts.find(d => d.id === discountId);
+                if (discount && !discount.applicable_to_all && discount.applicable_categories) {
+                    discount.applicable_categories.forEach(id => {
+                        const opt = select.querySelector(`option[value="${id}"]`);
+                        if (opt) opt.selected = true;
+                    });
+                }
+            }
+
+            // Handle checkbox change
+            document.getElementById('discount-all-categories').addEventListener('change', function() {
+                const select = document.getElementById('discount-categories');
+                select.disabled = this.checked;
+                if (this.checked) {
+                    Array.from(select.options).forEach(opt => opt.selected = false);
+                }
+            });
+
+            modal.classList.add('show');
+        }
+
+        document.getElementById('discount-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const discountId = this.getAttribute('data-discount-id');
+            const applicable_to_all = document.getElementById('discount-all-categories').checked;
+            const applicable_categories = applicable_to_all ? [] : Array.from(document.getElementById('discount-categories').selectedOptions).map(opt => opt.value);
+            const discountData = {
+                name: document.getElementById('discount-name').value,
+                code: document.getElementById('discount-code').value || null,
+                type: document.getElementById('discount-type').value,
+                value: parseFloat(document.getElementById('discount-value').value),
+                start_date: document.getElementById('discount-start-date').value,
+                end_date: document.getElementById('discount-end-date').value,
+                min_rental_days: document.getElementById('discount-min-days').value ? parseInt(document.getElementById('discount-min-days').value) : null,
+                is_active: true,
+                applicable_to_all: applicable_to_all,
+                applicable_categories: applicable_categories
+            };
+
+            if (discountId) {
+                const index = discounts.findIndex(d => d.id === discountId);
+                if (index !== -1) {
+                    discounts[index] = { ...discounts[index], ...discountData };
+                }
+            } else {
+                discountData.id = generateId();
+                discounts.push(discountData);
+            }
+
+            saveData();
+            renderDiscounts();
+            closeModal('discount-modal');
+            showNotification('Скидка сохранена', 'success');
+        });
+
+        function toggleDiscount(discountId) {
+            const discount = discounts.find(d => d.id === discountId);
+            if (discount) {
+                discount.is_active = !discount.is_active;
+                saveData();
+                renderDiscounts();
+                showNotification(`Скидка ${discount.is_active ? 'включена' : 'отключена'}`, 'info');
+            }
+        }
+
+        function editDiscount(discountId) {
+            openDiscountModal(discountId);
+        }
+
+        function deleteDiscount(discountId) {
+            if (confirm('Вы уверены, что хотите удалить скидку?')) {
+                const index = discounts.findIndex(d => d.id === discountId);
+                if (index !== -1) {
+                    discounts.splice(index, 1);
+                    saveData();
+                    renderDiscounts();
+                    showNotification('Скидка удалена', 'success');
+                }
+            }
+        }
+
+        // Прокат
+        function updateSelects() {
+            // Клиенты для проката
+            const clientSelect = document.getElementById('rental-client');
+            clientSelect.innerHTML = '<option value="">Выберите клиента</option>';
+            clients.filter(c => !c.is_deleted).forEach(client => {
+                const option = document.createElement('option');
+                option.value = client.id;
+                option.textContent = `${client.last_name} ${client.first_name} ${client.middle_name || ''}`;
+                clientSelect.appendChild(option);
+            });
+
+            // Категории для фильтра
+            const categoryFilter = document.getElementById('category-filter');
+            categoryFilter.innerHTML = '<option value="">Все категории</option>';
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                categoryFilter.appendChild(option);
+            });
+
+            // Категории для инвентаря
+            const itemCategory = document.getElementById('item-category');
+            itemCategory.innerHTML = '';
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = category.name;
+                itemCategory.appendChild(option);
+            });
+
+            // Инвентарь для проката
+            const rentalItems = document.getElementById('rental-items');
+            rentalItems.innerHTML = '';
+            inventory.filter(item => item.status === 'available').forEach(item => {
+                const category = categories.find(c => c.id === item.category_id);
+                const option = document.createElement('option');
+                option.value = item.id;
+                option.textContent = `${item.name} (${category ? category.name : 'Без категории'}) - ${item.rental_price_per_day} руб./день`;
+                rentalItems.appendChild(option);
+            });
+        }
+
+        document.getElementById('rental-client').addEventListener('change', updateRentalCalculation);
+        document.getElementById('rental-items').addEventListener('change', updateRentalCalculation);
+        document.getElementById('issue-date').addEventListener('change', updateRentalCalculation);
+        document.getElementById('return-date').addEventListener('change', updateRentalCalculation);
+        document.getElementById('promo-code').addEventListener('input', updateRentalCalculation);
+
+        function updateRentalCalculation() {
+            const clientId = document.getElementById('rental-client').value;
+            const itemIds = Array.from(document.getElementById('rental-items').selectedOptions).map(opt => opt.value);
+            const issueDateStr = document.getElementById('issue-date').value;
+            const returnDateStr = document.getElementById('return-date').value;
+            const promoCode = document.getElementById('promo-code').value;
+
+            if (!itemIds.length || !issueDateStr || !returnDateStr) {
+                document.getElementById('base-cost').textContent = '0';
+                document.getElementById('discount-amount').textContent = '0';
+                document.getElementById('final-cost').textContent = '0';
+                document.getElementById('deposit').textContent = '0';
+                return;
+            }
+
+            const issueDate = new Date(issueDateStr);
+            const returnDate = new Date(returnDateStr);
+            const hours = Math.ceil((returnDate - issueDate) / (1000 * 60 * 60));
+            const days = Math.ceil(hours / 24);
+
+            let baseCost = 0;
+            itemIds.forEach(itemId => {
+                const item = inventory.find(i => i.id === itemId);
+                if (item) {
+                    baseCost += days >= 1 ? item.rental_price_per_day * days : item.rental_price_per_hour * hours;
+                }
+            });
+
+            let discountAmount = 0;
+            let discount = null;
+
+            // Применение промокода
+            if (promoCode) {
+                discount = discounts.find(d => d.code === promoCode && d.is_active);
+                if (discount && !discount.applicable_to_all) {
+                    const itemCategories = itemIds.map(id => inventory.find(i => i.id === id)?.category_id).filter(Boolean);
+                    const allInCategories = itemCategories.every(catId => discount.applicable_categories.includes(catId));
+                    if (!allInCategories) discount = null;
+                }
+            }
+
+            // Автоматическая скидка для постоянных клиентов
+            if (!discount && clientId) {
+                const client = clients.find(c => c.id === clientId);
+                if (client && (client.total_rentals_count >= 5 || client.total_spent >= 10000)) {
+                    discount = {
+                        type: 'percentage',
+                        value: 10
+                    };
+                }
+            }
+
+            if (discount) {
+                if (discount.type === 'percentage') {
+                    discountAmount = baseCost * (discount.value / 100);
+                } else {
+                    discountAmount = Math.min(discount.value, baseCost);
+                }
+            }
+
+            const finalCost = baseCost - discountAmount;
+            const deposit = baseCost * 0.5; // 50% депозит
+
+            document.getElementById('base-cost').textContent = baseCost.toFixed(2);
+            document.getElementById('discount-amount').textContent = discountAmount.toFixed(2);
+            document.getElementById('final-cost').textContent = finalCost.toFixed(2);
+            document.getElementById('deposit').textContent = deposit.toFixed(2);
+        }
+
+        document.getElementById('rental-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const clientId = document.getElementById('rental-client').value;
+            const itemIds = Array.from(document.getElementById('rental-items').selectedOptions).map(opt => opt.value);
+            const issueDate = document.getElementById('issue-date').value;
+            const returnDate = document.getElementById('return-date').value;
+            const promoCode = document.getElementById('promo-code').value;
+
+            if (!clientId || !itemIds.length || !issueDate || !returnDate) {
+                showNotification('Заполните все поля', 'error');
+                return;
+            }
+
+            const orderNumber = 'ORD' + Date.now();
+            const baseCost = parseFloat(document.getElementById('base-cost').textContent);
+            const discountAmount = parseFloat(document.getElementById('discount-amount').textContent);
+            const finalCost = parseFloat(document.getElementById('final-cost').textContent);
+            const deposit = parseFloat(document.getElementById('deposit').textContent);
+
+            let discountId = null;
+            if (promoCode) {
+                const discount = discounts.find(d => d.code === promoCode && d.is_active);
+                if (discount) discountId = discount.id;
+            }
+
+            const order = {
+                id: generateId(),
+                order_number: orderNumber,
+                client_id: clientId,
+                employee_id: 'emp1', // Заглушка
+                issue_date: issueDate,
+                planned_return_date: returnDate,
+                actual_return_date: null,
+                base_cost: baseCost,
+                discount_id: discountId,
+                discount_amount: discountAmount,
+                final_cost: finalCost,
+                deposit_amount: deposit,
+                status: 'active',
+                notes: ''
+            };
+
+            orders.push(order);
+
+            // Создание orderItems
+            itemIds.forEach(itemId => {
+                const item = inventory.find(i => i.id === itemId);
+                if (item) {
+                    orderItems.push({
+                        id: generateId(),
+                        order_id: order.id,
+                        inventory_item_id: itemId,
+                        issue_condition: item.condition,
+                        return_condition: null,
+                        planned_return_date: returnDate,
+                        actual_return_date: null
+                    });
+                    item.status = 'rented';
+                }
+            });
+
+            // Создание платежей
+            payments.push({
+                id: generateId(),
+                order_id: order.id,
+                payment_type: 'rental_payment',
+                amount: finalCost,
+                payment_method: 'cash',
+                payment_date: new Date().toISOString(),
+                external_transaction_id: null
+            });
+
+            payments.push({
+                id: generateId(),
+                order_id: order.id,
+                payment_type: 'deposit',
+                amount: deposit,
+                payment_method: 'cash',
+                payment_date: new Date().toISOString(),
+                external_transaction_id: null
+            });
+
+            // Обновление клиента
+            const client = clients.find(c => c.id === clientId);
+            if (client) {
+                client.total_rentals_count += 1;
+                client.total_spent += finalCost;
+            }
+
+            saveData();
+            renderAll();
+            this.reset();
+            showNotification('Заказ оформлен', 'success');
+        });
+
+        // Активные заказы
+        function renderActiveOrders() {
+            const tbody = document.getElementById('active-orders-tbody');
+            tbody.innerHTML = '';
+            orders.filter(o => o.status === 'active').forEach(order => {
+                const client = clients.find(c => c.id === order.client_id);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${order.order_number}</td>
+                    <td>${client ? `${client.last_name} ${client.first_name}` : 'Неизвестен'}</td>
+                    <td>${new Date(order.issue_date).toLocaleString()}</td>
+                    <td>${new Date(order.planned_return_date).toLocaleString()}</td>
+                    <td>${order.final_cost} руб.</td>
+                    <td>
+                        <button class="btn btn-success" onclick="returnOrder('${order.id}')">Вернуть</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function returnOrder(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            document.getElementById('return-form').setAttribute('data-order-id', orderId);
+            document.getElementById('actual-return-date').value = new Date().toISOString().slice(0, 16);
+            document.getElementById('return-condition').value = '';
+            updateReturnFines();
+            document.getElementById('return-modal').classList.add('show');
+        }
+
+        function updateReturnFines() {
+            const orderId = document.getElementById('return-form').getAttribute('data-order-id');
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            const actualReturnDate = document.getElementById('actual-return-date').value;
+            const returnCondition = document.getElementById('return-condition').value;
+
+            // Рассчитываем стоимость оборудования в заказе
+            let equipmentCost = 0;
+            orderItems.filter(oi => oi.order_id === orderId).forEach(oi => {
+                const item = inventory.find(i => i.id === oi.inventory_item_id);
+                if (item) {
+                    equipmentCost += item.purchase_price || item.rental_price_per_day * 10; // Ориентировочная стоимость
+                }
+            });
+
+            // Штраф за просрочку
+            let overdueFine = 0;
+            if (actualReturnDate) {
+                const plannedReturn = new Date(order.planned_return_date);
+                const actualReturn = new Date(actualReturnDate);
+                const daysOverdue = Math.max(0, Math.ceil((actualReturn - plannedReturn) / (1000 * 60 * 60 * 24)));
+                overdueFine = daysOverdue * 100; // 100 руб/день
+            }
+
+            // Штраф за состояние (процент от стоимости оборудования)
+            let conditionFine = 0;
+            const conditionFinePercentages = {
+                'excellent': 0,
+                'good': 0.1,      // 10%
+                'satisfactory': 0.25, // 25%
+                'poor': 0.5,      // 50%
+                'damaged': 0.75,  // 75%
+                'broken': 1.0,    // 100%
+                'lost': 1.0       // 100%
+            };
+            const percentage = conditionFinePercentages[returnCondition] || 0;
+            conditionFine = equipmentCost * percentage;
+
+            const totalFine = overdueFine + conditionFine;
+            const finalReturnCost = equipmentCost + totalFine;
+
+            document.getElementById('equipment-cost').textContent = equipmentCost.toFixed(2);
+            document.getElementById('overdue-fine').textContent = overdueFine.toFixed(2);
+            document.getElementById('condition-fine').textContent = conditionFine.toFixed(2);
+            document.getElementById('total-fine').textContent = totalFine.toFixed(2);
+            document.getElementById('final-return-cost').textContent = finalReturnCost.toFixed(2);
+        }
+
+        document.getElementById('actual-return-date').addEventListener('change', updateReturnFines);
+        document.getElementById('return-condition').addEventListener('change', updateReturnFines);
+
+        document.getElementById('return-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const orderId = this.getAttribute('data-order-id');
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            const actualReturnDate = document.getElementById('actual-return-date').value;
+            const returnCondition = document.getElementById('return-condition').value;
+            const fineAmount = parseFloat(document.getElementById('total-fine').textContent);
+
+            order.actual_return_date = actualReturnDate;
+            order.status = 'completed';
+
+            // Обновление orderItems
+            orderItems.filter(oi => oi.order_id === orderId).forEach(oi => {
+                oi.actual_return_date = actualReturnDate;
+                oi.return_condition = returnCondition;
+                const item = inventory.find(i => i.id === oi.inventory_item_id);
+                if (item) {
+                    item.status = 'available';
+                    item.condition = returnCondition;
+                }
+            });
+
+            // Штраф
+            if (fineAmount > 0) {
+                fines.push({
+                    id: generateId(),
+                    order_id: orderId,
+                    reason: 'overdue',
+                    amount: fineAmount,
+                    calculated_date: new Date().toISOString(),
+                    paid: false
+                });
+
+                payments.push({
+                    id: generateId(),
+                    order_id: orderId,
+                    payment_type: 'fine',
+                    amount: fineAmount,
+                    payment_method: 'cash',
+                    payment_date: new Date().toISOString(),
+                    external_transaction_id: null
+                });
+            }
+
+            // Возврат депозита
+            payments.push({
+                id: generateId(),
+                order_id: orderId,
+                payment_type: 'refund',
+                amount: order.deposit_amount,
+                payment_method: 'cash',
+                payment_date: new Date().toISOString(),
+                external_transaction_id: null
+            });
+
+            saveData();
+            renderAll();
+            closeModal('return-modal');
+            showNotification('Инвентарь возвращён', 'success');
+        });
+
+        // История заказов
+        function renderOrderHistory() {
+            const tbody = document.getElementById('history-tbody');
+            tbody.innerHTML = '';
+
+            const startDate = document.getElementById('history-start-date').value;
+            const endDate = document.getElementById('history-end-date').value;
+            const status = document.getElementById('history-status').value;
+
+            let filteredOrders = orders.filter(o => o.status !== 'active');
+
+            if (startDate) {
+                filteredOrders = filteredOrders.filter(o => new Date(o.issue_date) >= new Date(startDate));
+            }
+            if (endDate) {
+                filteredOrders = filteredOrders.filter(o => new Date(o.issue_date) <= new Date(endDate));
+            }
+            if (status) {
+                filteredOrders = filteredOrders.filter(o => o.status === status);
+            }
+
+            filteredOrders.forEach(order => {
+                const client = clients.find(c => c.id === order.client_id);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${order.order_number}</td>
+                    <td>${client ? `${client.last_name} ${client.first_name}` : 'Неизвестен'}</td>
+                    <td>${new Date(order.issue_date).toLocaleDateString()}</td>
+                    <td>${order.actual_return_date ? new Date(order.actual_return_date).toLocaleDateString() : '-'}</td>
+                    <td>${order.final_cost} руб.</td>
+                    <td>${getOrderStatusText(order.status)}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getOrderStatusText(status) {
+            const statuses = {
+                'completed': 'Завершён',
+                'overdue': 'Просрочен',
+                'canceled': 'Отменён'
+            };
+            return statuses[status] || status;
+        }
+
+        function filterHistory() {
+            renderOrderHistory();
+        }
+
+        // Платежи
+        function renderPayments() {
+            const tbody = document.getElementById('payments-tbody');
+            tbody.innerHTML = '';
+            payments.forEach(payment => {
+                const order = orders.find(o => o.id === payment.order_id);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${order ? order.order_number : 'Неизвестен'}</td>
+                    <td>${getPaymentTypeText(payment.payment_type)}</td>
+                    <td>${payment.amount} руб.</td>
+                    <td>${getPaymentMethodText(payment.payment_method)}</td>
+                    <td>${new Date(payment.payment_date).toLocaleString()}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getPaymentTypeText(type) {
+            const types = {
+                'rental_payment': 'Оплата проката',
+                'deposit': 'Депозит',
+                'fine': 'Штраф',
+                'refund': 'Возврат'
+            };
+            return types[type] || type;
+        }
+
+        function getPaymentMethodText(method) {
+            const methods = {
+                'cash': 'Наличные',
+                'card': 'Карта',
+                'online': 'Онлайн'
+            };
+            return methods[method] || method;
+        }
+
+        // Отчёты
+        function renderReports() {
+            // Загрузка инвентаря
+            const totalItems = inventory.length;
+            const rentedItems = inventory.filter(i => i.status === 'rented').length;
+            const loadPercentage = totalItems > 0 ? Math.round((rentedItems / totalItems) * 100) : 0;
+            document.getElementById('load-percentage').textContent = `${loadPercentage}%`;
+
+            // Выручка за 30 дней
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const recentPayments = payments.filter(p =>
+                p.payment_type === 'rental_payment' &&
+                new Date(p.payment_date) >= thirtyDaysAgo
+            );
+            const revenue30 = recentPayments.reduce((sum, p) => sum + p.amount, 0);
+            document.getElementById('revenue-30').textContent = `${revenue30.toFixed(2)} руб.`;
+
+            // ТОП-5 позиций
+            const itemCounts = {};
+            orderItems.forEach(oi => {
+                itemCounts[oi.inventory_item_id] = (itemCounts[oi.inventory_item_id] || 0) + 1;
+            });
+            const topItems = Object.entries(itemCounts)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5)
+                .map(([itemId, count]) => {
+                    const item = inventory.find(i => i.id === itemId);
+                    return item ? `${item.name}: ${count}` : `Неизвестно: ${count}`;
+                })
+                .join(', ');
+            document.getElementById('top-items').textContent = topItems || '-';
+
+            // ТОП клиентов
+            const clientSpends = {};
+            orders.forEach(order => {
+                clientSpends[order.client_id] = (clientSpends[order.client_id] || 0) + order.final_cost;
+            });
+            const topClients = Object.entries(clientSpends)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5)
+                .map(([clientId, spend]) => {
+                    const client = clients.find(c => c.id === clientId);
+                    return client ? `${client.last_name} ${client.first_name}: ${spend.toFixed(2)} руб.` : `Неизвестен: ${spend.toFixed(2)} руб.`;
+                })
+                .join(', ');
+            document.getElementById('top-clients').textContent = topClients || '-';
+        }
+
+        function generateReport() {
+            renderReports();
+            showNotification('Отчёт обновлён', 'info');
+        }
+
+        function exportReport() {
+            const report = {
+                loadPercentage: document.getElementById('load-percentage').textContent,
+                revenue30: document.getElementById('revenue-30').textContent,
+                topItems: document.getElementById('top-items').textContent,
+                topClients: document.getElementById('top-clients').textContent,
+                generatedAt: new Date().toISOString()
+            };
+
+            const reportText = `
+Отчёт АИС ПрокатСпорт
+Сгенерирован: ${new Date().toLocaleString()}
+
+Загрузка инвентаря: ${report.loadPercentage}
+Выручка за последние 30 дней: ${report.revenue30}
+ТОП-5 популярных позиций: ${report.topItems}
+ТОП клиентов по сумме трат: ${report.topClients}
+            `;
+
+            const blob = new Blob([reportText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `report_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Отчёт экспортирован', 'success');
+        }
+
+        // Экспорт/импорт данных
+        function exportData() {
+            const data = {
+                clients,
+                categories,
+                inventory,
+                discounts,
+                discountCategories,
+                orders,
+                orderItems,
+                payments,
+                fines,
+                exportedAt: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `prokat_sport_backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Данные экспортированы', 'success');
+        }
+
+        document.getElementById('import-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const data = JSON.parse(event.target.result);
+                    clients = data.clients || [];
+                    categories = data.categories || [];
+                    inventory = data.inventory || [];
+                    discounts = data.discounts || [];
+                    discountCategories = data.discountCategories || [];
+                    orders = data.orders || [];
+                    orderItems = data.orderItems || [];
+                    payments = data.payments || [];
+                    fines = data.fines || [];
+                    saveData();
+                    renderAll();
+                    showNotification('Данные импортированы', 'success');
+                } catch (error) {
+                    showNotification('Ошибка импорта данных', 'error');
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        function resetData() {
+            if (confirm('Вы уверены, что хотите сбросить все данные? Это действие нельзя отменить.')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // Уведомления
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam nodesep 70
+skinparam ranksep 80
+
+skinparam rectangle {
+    BackgroundColor #E6F3FF
+    BorderColor #333
+}
+skinparam circle {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+}
+skinparam database {
+    BackgroundColor #D5E8D4
+    BorderColor #82B366
+}
+skinparam arrowColor #333
+
+package "Диаграмма 1-го уровня" #line.dotted {
+    circle "1. Учёт клиентов" as P1
+    circle "2. Управление\nинвентарём" as P2
+    circle "3. Финансовые\nоперации" as P3
+    circle "4. Формирование\nотчётов" as P4
+
+    database "D1: База клиентов" as DB1
+    database "D2: База инвентаря" as DB2
+    database "D3: База заказов" as DB3
+
+    [Клиент] --> P1 : Данные клиента (ФИО, паспорт, контакты)
+    P1 --> DB1 : Сохранённые данные
+    DB1 --> P1 : Данные клиента
+
+    P1 --> P2 : ID клиента + Запрос на прокат
+    P2 --> DB2 : Обновление состояния
+    DB2 --> P2 : Доступный инвентарь
+
+    P2 --> P3 : Данные заказа (инвентарь, сроки)
+    P3 --> DB3 : Транзакция
+    DB3 --> P3 : История платежей
+
+    [Платёжная система] --> P3 : Подтверждение оплаты
+    P3 --> [Платёжная система] : Запрос на оплату
+
+    P3 --> [Клиент] : Чек / Квитанция\nШтраф
+    P2 --> [Клиент] : Подтверждение резерва
+
+    [Оператор] --> P4 : Запрос отчёта
+    P4 --> DB1
+    P4 --> DB2
+    P4 --> DB3
+    P4 --> [Оператор] : Отчёт по загрузке\nФинансовый отчёт
+
+    [Администратор] --> P1 : Управление доступом
+    [Администратор] --> P4 : Экспорт данных
+}
+
+
+
+@enduml

@@ -1,0 +1,66 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam nodesep 70
+skinparam ranksep 80
+
+skinparam rectangle {
+    BackgroundColor #E6F3FF
+    BorderColor #333
+}
+skinparam circle {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+}
+skinparam database {
+    BackgroundColor #D5E8D4
+    BorderColor #82B366
+}
+skinparam arrowColor #333
+
+package "Диаграмма 2-го уровня\n(Детализация процесса 4 - Формирование отчётов)" #line.dotted {
+    circle "4.1 Сформировать\nотчёт по загрузке" as P41
+    circle "4.2 Сформировать\nфинансовый отчёт" as P42
+    circle "4.3 Экспорт\nданных" as P43
+
+    database "D1: База клиентов" as DB1
+    database "D2: База инвентаря" as DB2
+    database "D3: База заказов" as DB3
+
+    note as N1
+      Вход:
+      - Запрос отчёта
+    end note
+    N1 --> P41
+    N1 --> P42
+
+    P41 --> DB2 : Данные инвентаря
+    P41 --> DB3 : Заказы
+    DB2 --> P41
+    DB3 --> P41
+    P41 --> [Оператор] : Отчёт по загрузке
+
+    P42 --> DB3 : Транзакции
+    DB3 --> P42
+    P42 --> [Оператор] : Финансовый отчёт
+
+    P43 --> DB1
+    P43 --> DB2
+    P43 --> DB3
+    P43 --> [Администратор] : Экспорт
+
+    note as N2
+      Выход:
+      - Отчёты
+      - Экспорт
+    end note
+    P41 --> N2
+    P42 --> N2
+    P43 --> N2
+}
+
+note bottom
+  Генерация аналитики
+end note
+
+@enduml

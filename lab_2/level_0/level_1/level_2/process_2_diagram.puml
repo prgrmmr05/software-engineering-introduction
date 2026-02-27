@@ -1,0 +1,59 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam nodesep 70
+skinparam ranksep 80
+
+skinparam rectangle {
+    BackgroundColor #E6F3FF
+    BorderColor #333
+}
+skinparam circle {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+}
+skinparam database {
+    BackgroundColor #D5E8D4
+    BorderColor #82B366
+}
+skinparam arrowColor #333
+
+package "Диаграмма 2-го уровня\n(Детализация процесса 2 - Управление инвентарём)" #line.dotted {
+    circle "2.1 Проверить\nналичие" as P21
+    circle "2.2 Зарезервировать\nинвентарь" as P22
+    circle "2.3 Списать /\nвернуть" as P23
+
+    database "D2: База инвентаря" as DB2
+    database "D3: База заказов" as DB3
+
+    note as N1
+      Вход от процесса 1:
+      - ID клиента
+      - Запрос на прокат
+    end note
+    N1 --> P21
+
+    P21 --> DB2 : Поиск
+    DB2 --> P21 : Доступный инвентарь
+
+    P22 --> DB2 : Резерв
+    DB2 --> P22 : Подтверждение
+    P22 --> DB3 : Запись заказа
+
+    P23 --> DB2 : Списание / возврат
+    P23 --> DB3 : Обновление
+
+    note as N2
+      Выход:
+      - Данные заказа
+      - Подтверждение
+    end note
+    P22 --> N2
+    P23 --> N2
+}
+
+note bottom
+  Управление состоянием инвентаря
+end note
+
+@enduml

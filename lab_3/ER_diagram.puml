@@ -1,0 +1,131 @@
+@startuml
+skinparam monochrome false
+skinparam shadowing false
+skinparam dpi 300
+skinparam linetype ortho
+
+entity "Client" as client {
+  * id : BIGINT <<PK>>
+  --
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+  is_deleted : BOOLEAN
+  last_name : VARCHAR
+  first_name : VARCHAR
+  middle_name : VARCHAR
+  passport_series : VARCHAR
+  passport_number : VARCHAR
+  phone : VARCHAR
+  email : VARCHAR
+  address : TEXT
+  total_rentals_count : INT
+  total_spent : DECIMAL(12,2)
+}
+
+entity "Employee" as emp {
+  * id : BIGINT <<PK>>
+  --
+  last_name : VARCHAR
+  first_name : VARCHAR
+  role : ENUM
+  login : VARCHAR
+  password_hash : VARCHAR
+}
+
+entity "Category" as cat {
+  * id : BIGINT <<PK>>
+  --
+  name : VARCHAR
+  description : TEXT
+}
+
+entity "InventoryItem" as item {
+  * id : BIGINT <<PK>>
+  --
+  inventory_number : VARCHAR <<unique>>
+  category_id : BIGINT <<FK>>
+  name, brand, model, size
+  rental_price_per_hour : DECIMAL
+  rental_price_per_day : DECIMAL
+  status : ENUM
+}
+
+entity "Discount" as disc {
+  * id : BIGINT <<PK>>
+  --
+  code : VARCHAR(20) <<unique,nullable>>
+  name : VARCHAR(100)
+  type : ENUM('percentage','fixed_amount')
+  value : DECIMAL(8,2)
+  start_date : DATE
+  end_date : DATE
+  min_rental_days : INT
+  is_active : BOOLEAN
+  applicable_to_all : BOOLEAN
+}
+
+entity "DiscountCategory" as dc {
+  * discount_id : BIGINT <<FK>>
+  * category_id : BIGINT <<FK>>
+}
+
+entity "RentalOrder" as ord {
+  * id : BIGINT <<PK>>
+  --
+  order_number : VARCHAR <<unique>>
+  client_id : BIGINT <<FK>>
+  employee_id : BIGINT <<FK>>
+  issue_date : DATETIME
+  planned_return_date : DATETIME
+  actual_return_date : DATETIME
+  base_cost : DECIMAL(12,2)
+  discount_id : BIGINT <<FK,nullable>>
+  discount_amount : DECIMAL(10,2)
+  final_cost : DECIMAL(12,2)
+  deposit_amount : DECIMAL(10,2)
+  status : ENUM
+}
+
+entity "OrderItem" as oi {
+  * id : BIGINT <<PK>>
+  --
+  order_id : BIGINT <<FK>>
+  inventory_item_id : BIGINT <<FK>>
+  issue_condition : TEXT
+  return_condition : TEXT
+}
+
+entity "Payment" as pay {
+  * id : BIGINT <<PK>>
+  --
+  order_id : BIGINT <<FK>>
+  payment_type : ENUM
+  amount : DECIMAL
+  payment_method : ENUM
+  payment_date : DATETIME
+}
+
+entity "Fine" as fine {
+  * id : BIGINT <<PK>>
+  --
+  order_id : BIGINT <<FK>>
+  reason : ENUM
+  amount : DECIMAL
+  paid : BOOLEAN
+}
+
+' Связи
+client ||--o{ ord
+emp ||--o{ ord
+cat ||--o{ item
+item ||--o{ oi
+ord ||--o{ oi
+ord ||--o{ pay
+ord ||--o{ fine
+disc ||--o{ ord 
+disc ||--o{ dc
+cat ||--o{ dc
+
+
+
+@enduml
